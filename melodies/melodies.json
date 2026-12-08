@@ -1,11 +1,12 @@
 {
- "_comment": "FM-1 で鳴らすメロディ。notes は [音名, 長さ(拍), 強さ(1-127)]。音名 R は休符。和音は音名を + でつなぐ（例 C4+E4+G4）。",
+ "_comment": "Melodies for the FM-1. notes are [note name, length (beats), velocity (1-127)]. R is a rest. Join note names with + for a chord (e.g. C4+E4+G4).",
  "rain": {
-  "title": "雨が降ってきた（サラサラ版）",
+  "title": "It started raining (light drizzle)",
+  "title_ja": "雨が降ってきた（サラサラ版）",
   "bpm": 60,
   "channel": 1,
   "gate": 0.95,
-  "_note": "A マイナー・ペンタトニックの高音を細かく弱く散らす。降り出し→本降り→小降り。生成 seed 20261123",
+  "_note": "High notes of the A minor pentatonic, scattered softly. Starts → pours → eases off. Generated with seed 20261123",
   "notes": [
    ["A6", 0.25, 14],
    ["G6", 0.1875, 20],
@@ -92,7 +93,8 @@
   }
  },
  "morning": {
-  "title": "朝のアラーム",
+  "title": "Morning alarm",
+  "title_ja": "朝のアラーム",
   "bpm": 120,
   "channel": 1,
   "gate": 0.8,

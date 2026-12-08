@@ -1,29 +1,29 @@
-# configuration.yaml に追記（rest_command: がすでにあれば、その下に fm1_play だけ足す）
+# Add to configuration.yaml (if you already have rest_command:, add just fm1_play under it)
 rest_command:
   fm1_play:
-    url: "http://127.0.0.1:5002/play"     # HA と fm1_server.py が同じ機械（HA コンテナは host ネットワーク）
+    url: "http://127.0.0.1:5002/play"     # HA and fm1_server.py on the same machine (the HA container uses host networking)
     method: POST
     headers:
       content-type: "application/json"
     payload: '{"melody": "{{ melody }}"}'
     timeout: 5
 
-# automations.yaml に追記：雨センサーが反応したら FM-1 で雨のメロディ
+# Add to automations.yaml: play the rain melody on the FM-1 when the rain sensor triggers
 - id: rain_sensor_fm1_melody
-  alias: 雨センサー_FM-1 雨のメロディ
+  alias: Rain sensor - FM-1 rain melody
   triggers:
   - trigger: state
-    entity_id: binary_sensor.rain_sensor_moisture   # 自分の雨センサーに書き換える
+    entity_id: binary_sensor.rain_sensor_moisture   # change to your own rain sensor
     from: 'off'
     to: 'on'
   conditions:
-  - condition: time          # 夜中は鳴らさない
+  - condition: time          # not at night
     after: '07:00:00'
     before: '22:00:00'
   actions:
   - action: rest_command.fm1_play
     data:
       melody: rain
-  - delay: 01:00:00          # センサーのばたつき対策（1時間に1回まで）
+  - delay: 01:00:00          # debounce the sensor (at most once an hour)
   mode: single
   max_exceeded: silent

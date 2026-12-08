@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""HA から FM-1 のメロディを鳴らすための小さな HTTP サーバー（標準ライブラリ + mido）。
+"""A small HTTP server so Home Assistant can play FM-1 melodies (standard library + mido).
+HA から FM-1 のメロディを鳴らすための小さな HTTP サーバー。
 
-  POST http://127.0.0.1:5002/play   {"melody": "rain"}   → 鳴らし始めて 202 を返す
-  GET  http://127.0.0.1:5002/status                      → FM-1 の接続と再生中かどうか
+  POST http://127.0.0.1:5002/play   {"melody": "rain"}   -> starts playing, returns 202
+  GET  http://127.0.0.1:5002/status                      -> whether the FM-1 is connected and playing
 
-127.0.0.1 だけで待つ（HA コンテナは host ネットワークなので届く）。同時に1曲だけ。再生中の依頼は 409。
+Listens on 127.0.0.1 only (the HA container uses host networking, so it can reach it). One melody at a time; requests while playing get 409.
 """
 import json, threading, sys, pathlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -32,7 +33,7 @@ def port_name():
 def run(mel, port):
     try:
         fm1_play.play(mel, port=port)
-    except Exception as e:  # FM-1 が途中で抜かれた等
+    except Exception as e:  # e.g. the FM-1 was unplugged mid-melody
         print("play error:", e, flush=True)
     finally:
         busy.release()

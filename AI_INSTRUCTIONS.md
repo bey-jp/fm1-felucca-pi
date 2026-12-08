@@ -1,5 +1,7 @@
 # AI 向け指示書：M-VAVE FM-1 に Felucca を書き込む
 
+**日本語** | [English](AI_INSTRUCTIONS.en.md)
+
 > **使う人へ（人間向け）**
 > Claude Code・Codex CLI・Gemini CLI など、**パソコンでコマンドを実行できる AI** に、次の1行を送ってください。
 >
@@ -32,6 +34,8 @@
 あなたの環境が、ダウンロードしたプログラムの実行を許していない場合（安全モードなど）は、無理に回避せず、実行するコマンドを1行ずつユーザーに示して、ユーザーに実行してもらってください。そのときは、出力をすべて貼ってもらいます。
 
 説明はやさしい言葉で、ユーザーの言語で行ってください。専門用語を使うときは一言で説明します。
+
+このリポジトリのスクリプトのメッセージは、システムの言語が日本語（`LANG=ja_JP…`）なら日本語、それ以外は英語です（Raspberry Pi OS の初期設定 en_GB では英語）。日本語で見たいユーザーには、コマンドの前に `LANG=ja_JP.UTF-8` を付けて実行します。Felucca のインストーラ（`fm1_install.py`）は常に英語です。
 
 ## チャット型 AI の進め方（コマンドを実行できない AI 向け）
 
@@ -173,4 +177,4 @@ python3 -P fm1_install.py felucca-<版>.fwsc
 ## 参考
 
 - Felucca：https://github.com/hugelton/Felucca （wiki の Installation / Troubleshooting）
-- このリポジトリの README：作業記録と、Home Assistant での USB 切断の詳細
+- このリポジトリの README（日本語）：https://github.com/bey-jp/fm1-felucca-pi/blob/main/README.ja.md 作業記録と、Home Assistant での USB 切断の詳細

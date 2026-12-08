@@ -7,6 +7,8 @@ Type=simple
 User=pi
 WorkingDirectory=/opt/fm1-felucca-pi
 Environment="PYTHONUNBUFFERED=1"
+# Uncomment to show messages in Japanese / メッセージを日本語で出すときは # を外す
+#Environment="LANG=ja_JP.UTF-8"
 ExecStart=/usr/bin/python3 -P /opt/fm1-felucca-pi/fm1_server.py
 Restart=always
 RestartSec=5

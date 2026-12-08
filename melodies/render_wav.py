@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""melodies.json を簡易 FM 音源（2 オペレーター）で WAV に書き出す。PC で試聴する用。
-実機 FM-1 / Felucca の音色とは違うが、FM らしい「ベル・エレピ系」の響きで雰囲気を確認できる。
+"""Render melodies.json to WAV with a simple 2-operator FM synth, for listening on a PC.
+It doesn't sound like the real FM-1 / Felucca, but the FM "bell / electric piano" tone gives you the feel.
+melodies.json を簡易 FM 音源で WAV に書き出す（PC で試聴する用）。
 
-  python3 render_wav.py          … melodies/<名前>.wav を全部作る
+  python3 render_wav.py          ... writes melodies/<name>.wav for every melody
 """
 import json, pathlib, sys, wave
 import numpy as np
@@ -15,7 +16,7 @@ SR = 44100
 
 
 def fm_note(freq, dur, vel, ratio=3.5, index=2.2, decay=2.5, tail=1.2):
-    """ベル系の FM: 変調器の深さも減衰させて、アタックは明るく、余韻は丸く"""
+    """Bell-like FM: the modulation depth decays too, so the attack is bright and the tail is round"""
     t = np.arange(int(SR * (dur + tail))) / SR
     amp = np.exp(-t * decay) * np.minimum(t / 0.004, 1)
     rel = np.where(t > dur, np.exp(-(t - dur) * 8), 1.0)
@@ -24,7 +25,7 @@ def fm_note(freq, dur, vel, ratio=3.5, index=2.2, decay=2.5, tail=1.2):
 
 
 def render(mel):
-    pv = dict(mel.get("preview", {}))            # 試聴用の音色（メロディごと。実機には関係なし）
+    pv = dict(mel.get("preview", {}))            # preview tone per melody (doesn't affect the real FM-1)
     peak = pv.pop("peak", 0.8)
     beat = 60.0 / mel.get("bpm", 120)
     gate = mel.get("gate", 0.8)
